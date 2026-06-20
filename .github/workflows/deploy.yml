@@ -1,12 +1,12 @@
-name: CI/CD Pipeline - SmartLogix Ventas
+name: CI/CD Pipeline - innovatech Despachos
 
 on:
   push:
-    branches: [ "deploy" ] # <- ¡Ajustado a tu rama actual!
+    branches: [ "deploy" ]
 
 env:
   AWS_REGION: us-east-1
-  ECR_REPOSITORY: smartlogix-back-ventas
+  ECR_REPOSITORY: innovatech-back-despachos
 
 jobs:
   build-and-push:
@@ -31,7 +31,8 @@ jobs:
       env:
         ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
         IMAGE_TAG: latest
-      working-directory: ./Springboot-API-REST 
+      # Le indicamos que entre a la subcarpeta específica de despachos
+      working-directory: ./Springboot-API-REST-DESPACHO 
       run: |
         docker build -t $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG .
         docker push $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
