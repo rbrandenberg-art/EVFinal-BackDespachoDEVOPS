@@ -6,7 +6,7 @@ on:
 
 env:
   AWS_REGION: us-east-1
-  ECR_REPOSITORY: innovatech-back-despachos
+  ECR_REPOSITORY: back-despachos
 
 jobs:
   build-and-push:
